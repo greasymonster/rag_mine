@@ -1,0 +1,37 @@
+# 环境变量和本地密钥
+.env
+.env.*
+!.env.example
+!.env_example
+*.pem
+*.key
+
+# Python 缓存与虚拟环境
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# 测试和构建产物
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# 项目日志和运行数据
+/log/
+/data/output/
+
+# 本地输入文档
+/data/input/
+
+# 编辑器与系统文件
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

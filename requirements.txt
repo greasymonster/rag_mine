@@ -1,0 +1,37 @@
+# ============================================================
+# RAG 项目依赖
+#
+# 已验证环境:
+#   Python   : 3.12
+#   Embedding: bge-m3
+#
+# 版本均固定为实测可用版本, 如需升级请整体验证流水线。
+# ============================================================
+
+# ---------- 文档解析 (MinerU CLI, 供 parser/mineru_parser.py 调用) ----------
+mineru[pipeline]==3.4.5
+# MinerU 3.4.5 的 pipeline OCR 代码直接引用 six。
+six>=1.16,<2
+
+# ---------- 向量库客户端 (indexer / retriever, Milvus 3.x 本地目录格式) ----------
+# 数据库地址见 config.py 的 MILVUS_URI (data/output/rag.db, 落盘为目录)。
+pymilvus==3.0.1
+milvus-lite==3.2.0
+
+# ---------- 中文分词 + 客户端 Bm25 稀疏向量 ----------
+jieba==0.42.1
+
+# ---------- Embedding / LLM 客户端 (OpenAI 兼容接口, 供 Ollama 与 llama-server) ----------
+openai==2.54.0
+
+# ---------- 常用传递依赖 (MinerU / pymilvus 自动安装, 显式固定保证可复现) ----------
+python-docx==1.2.0
+pydantic==2.13.4
+tqdm==4.70.0
+numpy==2.5.2
+
+# vLLM rerank HTTP ???
+httpx>=0.23,<1
+
+# ??? .env ????????
+python-dotenv>=1,<2
